@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#000000" />
+  <!-- Толстая красная буква Т в стиле логотипа City Squash -->
+  <path
+    d="M11 14H53V25.5H38.5V51H25.5V25.5H11V14Z"
+    fill="#E62B39"
+  />
+</svg>

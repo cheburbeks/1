@@ -28,20 +28,50 @@ export const QuestHeader: React.FC<QuestHeaderProps> = ({ currentStep }) => {
         />
 
         {QUEST_STAGES.map((stage) => {
+          const isCompleted = stage.step < currentStep;
           const isActive = stage.step === currentStep;
 
           return (
             <li
               key={stage.step}
               aria-current={isActive ? 'step' : undefined}
+              aria-label={
+                isCompleted
+                  ? `Этап ${stage.step} пройден`
+                  : isActive
+                    ? `Текущий этап ${stage.step}`
+                    : `Этап ${stage.step}`
+              }
               className="relative z-10 flex items-center justify-center"
             >
               <span
-                className={`w-[34px] h-[34px] rounded-full flex items-center justify-center text-[17px] font-bold leading-none tabular-nums text-white ${
-                  isActive ? 'bg-[#E62B39]' : 'bg-[#767676]'
+                className={`w-[34px] h-[34px] rounded-full flex items-center justify-center text-[17px] font-bold leading-none tabular-nums ${
+                  isCompleted
+                    ? 'bg-white text-[#E62B39]'
+                    : isActive
+                      ? 'bg-[#E62B39] text-white'
+                      : 'bg-[#767676] text-white'
                 }`}
               >
-                {stage.step}
+                {isCompleted ? (
+                  <svg
+                    className="w-[18px] h-[18px] block"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4.5 10.5L8.2 14.2L15.8 6.4"
+                      stroke="#E62B39"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ) : (
+                  stage.step
+                )}
               </span>
             </li>
           );

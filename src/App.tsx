@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CrocodileStage } from './components/CrocodileStage';
 import { QuestFooter } from './components/QuestFooter';
 import { QuestHeader } from './components/QuestHeader';
+import { SnowfallOverlay } from './components/SnowfallOverlay';
 import { MASCOT_IMAGE_SRC, QUEST_STAGES, WAVES_IMAGE_SRC } from './data/questData';
 
 /**
@@ -61,6 +62,9 @@ export default function App() {
     <div className="w-full min-h-[100dvh] bg-black text-white flex justify-center overflow-x-hidden">
       {/* Основной мобильный контейнер по макету (430px, чистый чёрный фон) */}
       <main className="w-full max-w-[430px] min-h-[100dvh] bg-black relative overflow-hidden flex flex-col items-center">
+        {/* Лёгкий снегопад сверху, плавно исчезающий через 400px */}
+        <SnowfallOverlay />
+
         {/* Фоновые красные волны в нижней части экрана */}
         <img
           src={WAVES_IMAGE_SRC}
