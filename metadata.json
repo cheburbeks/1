@@ -1,0 +1,6 @@
+{
+  "name": "CITY SQUASH КВЕСТ 2027",
+  "description": "Интерактивный мобильный офлайн-квест для CITY SQUASH 2027 с переходом по QR-кодам и игрой «Крокодил».",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CITY SQUASH КВЕСТ 2027 — Крокодил</title>
+
+  <!-- Подключение шрифта Inter (Regular 400 и Bold 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Базовый сброс стилей */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Основной мобильный контейнер */
+    .mobile-app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background-color: #000000;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Фоновые волны в нижней части экрана */
+    .bg-waves {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: auto;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      display: block;
+    }
+
+    /* Все элементы переднего плана располагаются поверх фона */
+    .foreground {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Логотип в верхней части */
+    .logo {
+      margin-top: 44px;
+      width: 58%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    /* Индикатор шагов (1–5) */
+    .stepper {
+      margin-top: 28px;
+      width: 82%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Пунктирная линия, соединяющая кружки */
+    .stepper::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 17px;
+      right: 17px;
+      height: 0;
+      border-top: 1px dotted #555555;
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+
+    /* Отдельный кружок шага */
+    .step-btn {
+      position: relative;
+      z-index: 1;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background-color: #767676;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .step-btn:active {
+      transform: scale(0.92);
+    }
+
+    .step-btn.active {
+      background-color: #E62B39;
+    }
+
+    /* Заголовок игры */
+    .title {
+      margin-top: 28px;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1.15;
+      color: #FFFFFF;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+
+    /* Текст правил */
+    .rules {
+      margin-top: 16px;
+      max-width: 320px;
+      padding: 0 12px;
+      font-weight: 400;
+      font-size: 15.5px;
+      line-height: 1.38;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    /* Блок таймера */
+    .timer-row {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .timer-icon {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .timer-value {
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+      text-align: left;
+      transition: color 0.2s ease;
+    }
+
+    .timer-value.ending {
+      color: #E62B39;
+    }
+
+    /* Поле отображения слова */
+    .word-box {
+      margin-top: 26px;
+      width: 84%;
+      height: 58px;
+      background-color: #767676;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: #FFFFFF;
+      user-select: none;
+    }
+
+    /* Основная кнопка действия */
+    .action-btn {
+      margin-top: 18px;
+      width: 84%;
+      height: 58px;
+      background-color: #E62B39;
+      border: none;
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 21px;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+      background-color: #cc222f;
+    }
+
+    /* Иллюстрация маскота внизу */
+    .mascot {
+      margin-top: auto;
+      padding-top: 24px;
+      margin-bottom: 24px;
+      width: 76%;
+      max-width: 310px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-app">
+    <!-- Фоновые красные волны -->
+    <img
+      src="waves.svg"
+      alt=""
+      aria-hidden="true"
+      class="bg-waves"
+      onerror="this.style.display='none'"
+    >
+
+    <!-- Верхний логотип -->
+    <img
+      src="CITY.svg"
+      alt="CITY SQUASH КВЕСТ 2027"
+      class="logo foreground"
+    >
+
+    <!-- Индикатор этапов квеста (1–5) -->
+    <nav class="stepper foreground" aria-label="Этапы квеста">
+      <button type="button" class="step-btn active" data-step="1" aria-current="step">1</button>
+      <button type="button" class="step-btn" data-step="2">2</button>
+      <button type="button" class="step-btn" data-step="3">3</button>
+      <button type="button" class="step-btn" data-step="4">4</button>
+      <button type="button" class="step-btn" data-step="5">5</button>
+    </nav>
+
+    <!-- Заголовок -->
+    <h1 class="title foreground">Крокодил</h1>
+
+    <!-- Описание правил -->
+    <p class="rules foreground">
+      Правила: Слова запрещены — работают только жесты, мимика и пластика настоящего атлета!
+    </p>
+
+    <!-- Таймер с иконкой секундомера -->
+    <div class="timer-row foreground" aria-live="polite">
+      <svg class="timer-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Верхняя кнопка секундомера -->
+        <line x1="12.5" y1="3.5" x2="19.5" y2="3.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Основной круг корпуса -->
+        <circle cx="16" cy="18" r="10.5" stroke="#FFFFFF" stroke-width="2.5"/>
+        <!-- Наклонная стрелка внутри -->
+        <line x1="16" y1="18" x2="20.2" y2="13.8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span id="timerValue" class="timer-value">60</span>
+    </div>
+
+    <!-- Поле для вывода загаданного слова (изначально пустое) -->
+    <div id="wordBox" class="word-box foreground" aria-live="polite"></div>
+
+    <!-- Кнопка показа слова -->
+    <button id="actionBtn" type="button" class="action-btn foreground">
+      Показать слово
+    </button>
+
+    <!-- Иллюстрация маскота -->
+    <img
+      src="img1.png"
+      alt="City Squash Mascot"
+      class="mascot foreground"
+    >
+  </main>
+
+  <script>
+    (function () {
+      // Набор тематических слов для игры «Крокодил»
+      const words = [
+        'Сквош-ракетка',
+        'Новогодний кросс',
+        'Подача с лета',
+        'Дед Мороз на корте',
+        'Тай-брейк',
+        'Удар от стены',
+        'Матчбол',
+        'Укороченный удар',
+        'Снеговик с ракеткой',
+        'Тренировка в зале',
+        'Победный прыжок',
+        'Судья на вышке'
+      ];
+
+      const wordBox = document.getElementById('wordBox');
+      const actionBtn = document.getElementById('actionBtn');
+      const timerValue = document.getElementById('timerValue');
+      const stepButtons = document.querySelectorAll('.step-btn');
+
+      let lastWordIndex = -1;
+      let timeLeft = 60;
+      let timerInterval = null;
+
+      /**
+       * Выбирает случайное слово, не совпадающее с предыдущим
+       */
+      function getRandomWord() {
+        let index;
+        do {
+          index = Math.floor(Math.random() * words.length);
+        } while (index === lastWordIndex && words.length > 1);
+        lastWordIndex = index;
+        return words[index];
+      }
+
+      /**
+       * Обновляет отображение таймера
+       */
+      function updateTimerDisplay() {
+        timerValue.textContent = String(timeLeft);
+        if (timeLeft <= 10) {
+          timerValue.classList.add('ending');
+        } else {
+          timerValue.classList.remove('ending');
+        }
+      }
+
+      /**
+       * Запускает или перезапускает обратный отсчет на 60 секунд
+       */
+      function startTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+        }
+
+        timeLeft = 60;
+        updateTimerDisplay();
+
+        timerInterval = setInterval(function () {
+          timeLeft -= 1;
+          updateTimerDisplay();
+
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        }, 1000);
+      }
+
+      // Обработка нажатия на кнопку «Показать слово» / «Следующее слово»
+      actionBtn.addEventListener('click', function () {
+        wordBox.textContent = getRandomWord();
+        actionBtn.textContent = 'Следующее слово';
+        startTimer();
+      });
+
+      // Переключение активного шага (1–5)
+      stepButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stepButtons.forEach(function (item) {
+            item.classList.remove('active');
+            item.removeAttribute('aria-current');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-current', 'step');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
