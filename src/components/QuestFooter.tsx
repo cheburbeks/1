@@ -1,21 +1,31 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MASCOT_IMAGE_SRC } from '../data/questData';
 
-export const QuestFooter: React.FC = () => {
+interface QuestFooterProps {
+  mascotSrc?: string;
+}
+
+export const QuestFooter: React.FC<QuestFooterProps> = ({
+  mascotSrc = MASCOT_IMAGE_SRC,
+}) => {
   const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [mascotSrc]);
 
   return (
     <footer className="relative z-10 mt-auto pt-[24px] pb-[24px] w-full flex justify-center select-none">
       {!imgError ? (
         /*
          * ====================================================================
-         * МЕСТО ДЛЯ МАСКОТА (КОЗЛИК С РАКЕТКАМИ)
-         * Путь настраивается в константе MASCOT_IMAGE_SRC (src/data/questData.ts)
-         * или прямо в атрибуте src этого тега <img>.
+         * МЕСТО ДЛЯ МАСКОТА (КОЗЛИК С РАКЕТКАМИ / МАСКОТ ЭТАПА)
+         * Пути настраиваются в src/data/questData.ts (MASCOT_IMAGE_SRC и
+         * mascotImageSrc для конкретного этапа).
          * ====================================================================
          */
         <img
-          src={MASCOT_IMAGE_SRC}
+          src={mascotSrc}
           alt="City Squash Mascot"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}

@@ -2,24 +2,25 @@
  * ============================================================================
  * НАСТРОЙКИ КОНТЕНТА И ГРАФИКИ «CITY SQUASH КВЕСТ 2027»
  * ============================================================================
- * Здесь собраны пути к изображениям, тексты 5 этапов и база слов для «Крокодила».
+ * Здесь собраны пути к изображениям, секретные коды ссылок для QR,
+ * тексты 5 этапов и база слов для «Крокодила».
  */
 
 export interface QuestStage {
-  /** Номер этапа (от 1 до 5) — соответствует ?step=N или #stepN в QR-коде */
+  /** Порядковый номер этапа (отображается в индикаторе 1–5) */
   step: number;
+  /** Секретный трёхзначный код для URL (?step=XXX или #XXX), чтобы нельзя было угадать адрес */
+  routeCode: string;
   /** Крупный заголовок этапа */
   title: string;
   /** Текст правил / описание задания */
   rules: string;
   /** Условие победы / прохождения этапа */
   winCondition: string;
-  /** Тип интерактивного блока */
-  interactiveType: 'crocodile' | 'standard';
-  /** Текст-заглушка в сером поле для этапов 2–5 */
-  taskBoxPlaceholder?: string;
-  /** Таймер в секундах для этапов 2–5 */
-  defaultTimerSeconds?: number;
+  /** Тип этапа: только в 1-м раунде отображается механика «Крокодила» с таймером */
+  interactiveType: 'crocodile' | 'info';
+  /** Индивидуальная картинка маскота внизу экрана (если не задана — используется MASCOT_IMAGE_SRC) */
+  mascotImageSrc?: string;
 }
 
 /**
@@ -31,6 +32,7 @@ const BASE_URL = import.meta.env.BASE_URL;
 export const LOGO_IMAGE_SRC = `${BASE_URL}assets/aistudio/CITY_78abde62.png`;
 export const WAVES_IMAGE_SRC = `${BASE_URL}assets/aistudio/waves_9c357a2a.png`;
 export const MASCOT_IMAGE_SRC = `${BASE_URL}assets/aistudio/img1_1fd6b276.png`;
+export const MASCOT_STAGE_2_IMAGE_SRC = `${BASE_URL}assets/aistudio/img2_144c3fc0.png`;
 
 /**
  * Длительность одного раунда в Этапе 1 («Крокодил»), в секундах.
@@ -90,55 +92,57 @@ export const CROCODILE_WORDS: string[] = [
 export const QUEST_STAGES: QuestStage[] = [
   {
     step: 1,
+    routeCode: '418',
     title: 'Крокодил',
     rules:
       'Слова запрещены — работают только жесты, мимика и пластика настоящего атлета!',
     winCondition:
       'Команда должна угадать минимум 3 слова за 60 секунд.',
     interactiveType: 'crocodile',
+    mascotImageSrc: MASCOT_IMAGE_SRC,
   },
   {
     step: 2,
+    routeCode: '739',
     title: 'Этап 2',
     rules:
       '[Впишите сюда правила Этапа 2: описание задания, инвентарь и порядок действий команды.]',
     winCondition:
       '[Впишите условие победы Этапа 2, например: 5 точных попаданий за 60 секунд.]',
-    interactiveType: 'standard',
-    taskBoxPlaceholder: 'Текст задания для Этапа 2',
-    defaultTimerSeconds: 60,
+    interactiveType: 'info',
+    mascotImageSrc: MASCOT_STAGE_2_IMAGE_SRC,
   },
   {
     step: 3,
+    routeCode: '284',
     title: 'Этап 3',
     rules:
       '[Впишите сюда правила Этапа 3: командная эстафета или испытание на скорость и координацию.]',
     winCondition:
       '[Впишите условие победы Этапа 3, например: пройти дистанцию быстрее 45 секунд.]',
-    interactiveType: 'standard',
-    taskBoxPlaceholder: 'Текст задания для Этапа 3',
-    defaultTimerSeconds: 45,
+    interactiveType: 'info',
+    mascotImageSrc: MASCOT_IMAGE_SRC,
   },
   {
     step: 4,
+    routeCode: '951',
     title: 'Этап 4',
     rules:
       '[Впишите сюда правила Этапа 4: блиц-викторина, ребус или командная загадка о клубе.]',
     winCondition:
       '[Впишите условие победы Этапа 4, например: 4 правильных ответа из 5 вопросов.]',
-    interactiveType: 'standard',
-    taskBoxPlaceholder: 'Текст задания для Этапа 4',
-    defaultTimerSeconds: 60,
+    interactiveType: 'info',
+    mascotImageSrc: MASCOT_IMAGE_SRC,
   },
   {
     step: 5,
+    routeCode: '607',
     title: 'Финал 2027',
     rules:
       '[Впишите сюда правила финального этапа квеста и условия получения приза.]',
     winCondition:
       '[Впишите условие победы финала, например: собрать кодовое слово и сделать фото с маскотом.]',
-    interactiveType: 'standard',
-    taskBoxPlaceholder: 'Финальное задание квеста',
-    defaultTimerSeconds: 60,
+    interactiveType: 'info',
+    mascotImageSrc: MASCOT_IMAGE_SRC,
   },
 ];
