@@ -8,7 +8,7 @@ export default defineConfig(({command}) => {
   return {
     // Базовый путь для GitHub Pages (репозиторий "city") при сборке;
     // в режиме разработки остаётся '/' для удобного локального предпросмотра.
-    base: command === 'build' ? '/city/' : '/',
+    base: '/1/',
     plugins: [
       react(),
       tailwindcss(),
