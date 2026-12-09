@@ -19,21 +19,15 @@ export interface QuestStage {
   winCondition: string;
   /** Тип этапа: только в 1-м раунде отображается механика «Крокодила» с таймером */
   interactiveType: 'crocodile' | 'info';
-  /** Индивидуальная картинка маскота внизу экрана (если не задана — используется MASCOT_IMAGE_SRC) */
-  mascotImageSrc?: string;
 }
 
 /**
  * Графические ассеты из вложенного дизайн-макета.
- * BASE_URL автоматически подставит '/city/' на GitHub Pages и '/' локально.
- * При желании замените пути на свои файлы.
+ * BASE_URL автоматически подставит путь репозитория на GitHub Pages и '/' локально.
  */
 const BASE_URL = import.meta.env.BASE_URL;
 export const LOGO_IMAGE_SRC = `${BASE_URL}assets/aistudio/CITY_78abde62.png`;
-export const WAVES_IMAGE_SRC = `${BASE_URL}assets/aistudio/waves_9c357a2a.png`;
-export const MASCOT_IMAGE_SRC = `${BASE_URL}assets/aistudio/img1_1fd6b276.png`;
-export const MASCOT_STAGE_2_IMAGE_SRC = `${BASE_URL}assets/aistudio/img2_144c3fc0.png`;
-export const GOAT_HEAD_SPRITE_SRC = `${BASE_URL}assets/aistudio/animation_c4caf1a5.png`;
+export const GOAT_HEAD_SPRITE_SRC = `${BASE_URL}assets/aistudio/Gemini_Generated_Image_wxaotgwxaotgwxao_6f32db5f.png`;
 
 /**
  * Длительность одного раунда в Этапе 1 («Крокодил»), в секундах.
@@ -100,7 +94,6 @@ export const QUEST_STAGES: QuestStage[] = [
     winCondition:
       'Команда должна угадать минимум 3 слова за 60 секунд.',
     interactiveType: 'crocodile',
-    mascotImageSrc: MASCOT_IMAGE_SRC,
   },
   {
     step: 2,
@@ -111,7 +104,6 @@ export const QUEST_STAGES: QuestStage[] = [
     winCondition:
       '[Впишите условие победы Этапа 2, например: 5 точных попаданий за 60 секунд.]',
     interactiveType: 'info',
-    mascotImageSrc: MASCOT_STAGE_2_IMAGE_SRC,
   },
   {
     step: 3,
@@ -122,7 +114,6 @@ export const QUEST_STAGES: QuestStage[] = [
     winCondition:
       '[Впишите условие победы Этапа 3, например: пройти дистанцию быстрее 45 секунд.]',
     interactiveType: 'info',
-    mascotImageSrc: MASCOT_IMAGE_SRC,
   },
   {
     step: 4,
@@ -133,7 +124,6 @@ export const QUEST_STAGES: QuestStage[] = [
     winCondition:
       '[Впишите условие победы Этапа 4, например: 4 правильных ответа из 5 вопросов.]',
     interactiveType: 'info',
-    mascotImageSrc: MASCOT_IMAGE_SRC,
   },
   {
     step: 5,
@@ -144,6 +134,5 @@ export const QUEST_STAGES: QuestStage[] = [
     winCondition:
       '[Впишите условие победы финала, например: собрать кодовое слово и сделать фото с маскотом.]',
     interactiveType: 'info',
-    mascotImageSrc: MASCOT_IMAGE_SRC,
   },
 ];

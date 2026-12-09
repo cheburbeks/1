@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
+import { AmbientGlowBackground } from './components/AmbientGlowBackground';
 import { CrocodileStage } from './components/CrocodileStage';
-import { QuestFooter } from './components/QuestFooter';
 import { QuestHeader } from './components/QuestHeader';
 import { SnowfallOverlay } from './components/SnowfallOverlay';
-import { MASCOT_IMAGE_SRC, QUEST_STAGES, WAVES_IMAGE_SRC } from './data/questData';
+import { QUEST_STAGES } from './data/questData';
 
 /**
  * Определяет активный этап квеста по секретному трёхзначному коду
@@ -58,24 +58,16 @@ export default function App() {
   const activeStage =
     QUEST_STAGES.find((stage) => stage.step === currentStep) ?? QUEST_STAGES[0];
   const isCrocodile = activeStage.interactiveType === 'crocodile';
-  const footerDelayMs = isCrocodile ? 1500 : 1200;
 
   return (
-    <div className="w-full min-h-[100dvh] bg-black text-white flex justify-center overflow-x-hidden">
-      {/* Основной мобильный контейнер по макету (430px, чистый чёрный фон) */}
-      <main className="w-full max-w-[430px] min-h-[100dvh] bg-black relative overflow-hidden flex flex-col items-center">
+    <div className="relative w-full min-h-[100dvh] bg-[#050505] text-white flex justify-center overflow-x-hidden">
+      {/* Фиксированный анимированный фон на весь экран (z-0, поверх #050505) */}
+      <AmbientGlowBackground />
+
+      {/* Основной мобильный контейнер поверх атмосферного фона */}
+      <main className="relative z-10 w-full max-w-[430px] min-h-[100dvh] bg-transparent overflow-hidden flex flex-col items-center pb-12">
         {/* Лёгкий снегопад сверху, плавно исчезающий через 400px */}
         <SnowfallOverlay />
-
-        {/* Фоновые красные волны в нижней части экрана */}
-        <img
-          src={WAVES_IMAGE_SRC}
-          alt=""
-          aria-hidden="true"
-          referrerPolicy="no-referrer"
-          className="reveal-block pointer-events-none select-none absolute bottom-0 left-0 w-full h-auto z-0 block"
-          style={{ animationDelay: `${footerDelayMs}ms` }}
-        />
 
         {/* 0ms: Анимированная голова козла и логотип; 300ms: Шкала этапов 1–5 */}
         <QuestHeader currentStep={currentStep} />
@@ -111,14 +103,6 @@ export default function App() {
             <CrocodileStage />
           </div>
         )}
-
-        {/* 1500ms (или 1200ms на этапах 2–5): Иллюстрация маскота внизу поверх волн */}
-        <div
-          className="reveal-block relative z-10 mt-auto w-full flex justify-center"
-          style={{ animationDelay: `${footerDelayMs}ms` }}
-        >
-          <QuestFooter mascotSrc={activeStage.mascotImageSrc ?? MASCOT_IMAGE_SRC} />
-        </div>
       </main>
     </div>
   );

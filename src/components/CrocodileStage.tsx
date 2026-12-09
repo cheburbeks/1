@@ -161,10 +161,10 @@ export const CrocodileStage: React.FC = () => {
         </span>
       </div>
 
-      {/* Серое прямоугольное поле отображения слова (изначально пустое, как в макете) */}
+      {/* Белое полупрозрачное поле (80%) для отображения слова чёрным шрифтом */}
       <div
         aria-live="polite"
-        className="mt-[24px] w-[84%] min-h-[58px] bg-[#767676] rounded-[7px] flex items-center justify-center px-4 py-2 text-center font-bold text-[20px] leading-snug text-white select-none"
+        className="mt-[24px] w-[84%] min-h-[58px] bg-white/80 rounded-[7px] flex items-center justify-center px-4 py-2 text-center font-bold text-[20px] leading-snug text-black select-none"
       >
         {status === 'running' && currentWord ? currentWord : null}
         {isFinished ? 'Время вышло!' : null}

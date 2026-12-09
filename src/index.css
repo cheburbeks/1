@@ -13,7 +13,7 @@
   body {
     width: 100%;
     min-height: 100dvh;
-    background-color: #000000;
+    background-color: #050505;
     color: #FFFFFF;
     font-family: var(--font-sans);
     overflow-x: hidden;
@@ -94,6 +94,127 @@
   will-change: transform, opacity;
 }
 
+/* ============================================================================
+   АТМОСФЕРНЫЙ АНИМИРОВАННЫЙ ФОН (компактные разнесённые пятна под мобильный экран)
+   ============================================================================ */
+.ambient-blob {
+  position: absolute;
+  opacity: 0.5;
+  filter: blur(82px);
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+@media (min-width: 640px) {
+  .ambient-blob {
+    filter: blur(105px);
+  }
+}
+
+/* 1. Тёплый оранжевый #F67403: далеко слева в средней зоне -> уходит направо */
+.ambient-blob-1 {
+  width: 195px;
+  height: 245px;
+  left: -24%;
+  top: 30%;
+  background-color: #F67403;
+  border-radius: 56% 44% 48% 52% / 46% 54% 46% 54%;
+  animation: ambient-drift-1 8.5s ease-in-out infinite alternate;
+}
+
+/* 2. Пурпурно-малиновый #B30069: далеко справа вверху-центре -> опускается вниз */
+.ambient-blob-2 {
+  width: 210px;
+  height: 255px;
+  right: -24%;
+  top: 24%;
+  background-color: #B30069;
+  border-radius: 44% 56% 58% 42% / 52% 44% 56% 48%;
+  animation: ambient-drift-2 10s ease-in-out infinite alternate;
+}
+
+/* 3. Яркий красный #F61703: внизу справа -> поднимается к левому центру */
+.ambient-blob-3 {
+  width: 205px;
+  height: 235px;
+  left: 38%;
+  bottom: -14%;
+  background-color: #F61703;
+  border-radius: 52% 48% 42% 58% / 48% 58% 42% 52%;
+  animation: ambient-drift-3 7.5s ease-in-out infinite alternate;
+}
+
+/* 4. Дополнительный акцент #B30069: далеко внизу слева -> скользит к правому низу */
+.ambient-blob-4 {
+  width: 165px;
+  height: 195px;
+  left: -22%;
+  bottom: -10%;
+  background-color: #B30069;
+  border-radius: 48% 52% 54% 46% / 56% 42% 58% 44%;
+  animation: ambient-drift-4 11.5s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift-1 {
+  0% {
+    opacity: 0.32;
+    transform: translate3d(0px, 0px, 0) scale(0.95) rotate(-10deg);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate3d(140px, -36px, 0) scale(1.12) rotate(8deg);
+  }
+  100% {
+    opacity: 0.42;
+    transform: translate3d(275px, 28px, 0) scale(0.98) rotate(18deg);
+  }
+}
+
+@keyframes ambient-drift-2 {
+  0% {
+    opacity: 0.68;
+    transform: translate3d(0px, 0px, 0) scale(1.04) rotate(6deg);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate3d(-105px, 125px, 0) scale(0.92) rotate(-10deg);
+  }
+  100% {
+    opacity: 0.7;
+    transform: translate3d(-30px, 275px, 0) scale(1.14) rotate(14deg);
+  }
+}
+
+@keyframes ambient-drift-3 {
+  0% {
+    opacity: 0.42;
+    transform: translate3d(20px, 12px, 0) scale(1.08) rotate(8deg);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate3d(-85px, -125px, 0) scale(0.92) rotate(-8deg);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translate3d(-190px, -215px, 0) scale(1.12) rotate(-18deg);
+  }
+}
+
+@keyframes ambient-drift-4 {
+  0% {
+    opacity: 0.3;
+    transform: translate3d(0px, 12px, 0) scale(0.9) rotate(-14deg);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translate3d(125px, -72px, 0) scale(1.14) rotate(6deg);
+  }
+  100% {
+    opacity: 0.34;
+    transform: translate3d(240px, 20px, 0) scale(0.96) rotate(16deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-timer-flash {
     animation: none;
@@ -105,5 +226,8 @@
     animation: none;
     opacity: 1;
     transform: none;
+  }
+  .ambient-blob {
+    animation: none;
   }
 }
