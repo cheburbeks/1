@@ -78,11 +78,32 @@
   animation-iteration-count: infinite;
 }
 
+@keyframes reveal-block {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-block {
+  animation: reveal-block 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-timer-flash {
     animation: none;
   }
   .snowflake {
     display: none;
+  }
+  .reveal-block {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

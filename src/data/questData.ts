@@ -33,6 +33,7 @@ export const LOGO_IMAGE_SRC = `${BASE_URL}assets/aistudio/CITY_78abde62.png`;
 export const WAVES_IMAGE_SRC = `${BASE_URL}assets/aistudio/waves_9c357a2a.png`;
 export const MASCOT_IMAGE_SRC = `${BASE_URL}assets/aistudio/img1_1fd6b276.png`;
 export const MASCOT_STAGE_2_IMAGE_SRC = `${BASE_URL}assets/aistudio/img2_144c3fc0.png`;
+export const GOAT_HEAD_SPRITE_SRC = `${BASE_URL}assets/aistudio/animation_c4caf1a5.png`;
 
 /**
  * Длительность одного раунда в Этапе 1 («Крокодил»), в секундах.

@@ -1,5 +1,6 @@
 import React from 'react';
 import { LOGO_IMAGE_SRC, QUEST_STAGES } from '../data/questData';
+import { GoatHeadSprite } from './GoatHeadSprite';
 
 interface QuestHeaderProps {
   currentStep: number;
@@ -8,18 +9,23 @@ interface QuestHeaderProps {
 export const QuestHeader: React.FC<QuestHeaderProps> = ({ currentStep }) => {
   return (
     <header className="relative z-10 w-full flex flex-col items-center">
-      {/* Верхний логотип CITY SQUASH КВЕСТ 2027 */}
-      <img
-        src={LOGO_IMAGE_SRC}
-        alt="CITY SQUASH КВЕСТ 2027"
-        referrerPolicy="no-referrer"
-        className="mt-[44px] w-[58%] max-w-[240px] h-auto block select-none"
-      />
+      {/* Сначала сразу появляется голова козла с анимацией и логотип */}
+      <div className="reveal-block w-full flex flex-col items-center" style={{ animationDelay: '0ms' }}>
+        <GoatHeadSprite />
 
-      {/* Индикатор этапов квеста (1–5) — только отображение прогресса, без клика */}
+        <img
+          src={LOGO_IMAGE_SRC}
+          alt="CITY SQUASH КВЕСТ 2027"
+          referrerPolicy="no-referrer"
+          className="relative z-10 w-[58%] max-w-[240px] h-auto block select-none"
+        />
+      </div>
+
+      {/* Индикатор этапов квеста (1–5) появляется следующим с задержкой 300мс */}
       <ol
         aria-label="Прогресс этапов квеста"
-        className="relative mt-[28px] w-[82%] flex items-center justify-between list-none select-none"
+        className="reveal-block relative mt-[24px] w-[82%] flex items-center justify-between list-none select-none"
+        style={{ animationDelay: '300ms' }}
       >
         {/* Пунктирная линия, соединяющая кружки */}
         <li

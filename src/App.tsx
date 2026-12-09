@@ -57,6 +57,8 @@ export default function App() {
 
   const activeStage =
     QUEST_STAGES.find((stage) => stage.step === currentStep) ?? QUEST_STAGES[0];
+  const isCrocodile = activeStage.interactiveType === 'crocodile';
+  const footerDelayMs = isCrocodile ? 1500 : 1200;
 
   return (
     <div className="w-full min-h-[100dvh] bg-black text-white flex justify-center overflow-x-hidden">
@@ -71,32 +73,52 @@ export default function App() {
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
-          className="pointer-events-none select-none absolute bottom-0 left-0 w-full h-auto z-0 block"
+          className="reveal-block pointer-events-none select-none absolute bottom-0 left-0 w-full h-auto z-0 block"
+          style={{ animationDelay: `${footerDelayMs}ms` }}
         />
 
-        {/* Верхний логотип и некликабельный индикатор этапов 1–5 */}
+        {/* 0ms: Анимированная голова козла и логотип; 300ms: Шкала этапов 1–5 */}
         <QuestHeader currentStep={currentStep} />
 
-        {/* Заголовок этапа */}
-        <h1 className="relative z-10 mt-[28px] px-4 font-bold text-[36px] leading-[1.15] text-white text-center tracking-[-0.01em] text-balance">
+        {/* 600ms: Заголовок этапа */}
+        <h1
+          className="reveal-block relative z-10 mt-[28px] px-4 font-bold text-[36px] leading-[1.15] text-white text-center tracking-[-0.01em] text-balance"
+          style={{ animationDelay: '600ms' }}
+        >
           {activeStage.title}
         </h1>
 
-        {/* Описание правил */}
-        <p className="relative z-10 mt-[16px] max-w-[320px] px-[12px] font-normal text-[15.5px] leading-[1.38] text-white text-center">
-          Правила: {activeStage.rules}
-        </p>
+        {/* 900ms: Правила и условие победы */}
+        <div
+          className="reveal-block relative z-10 flex flex-col items-center"
+          style={{ animationDelay: '900ms' }}
+        >
+          <p className="mt-[16px] max-w-[320px] px-[12px] font-normal text-[15.5px] leading-[1.38] text-white text-center">
+            Правила: {activeStage.rules}
+          </p>
 
-        {/* Условие победы */}
-        <p className="relative z-10 mt-[10px] max-w-[320px] px-[12px] font-normal text-[13.5px] leading-[1.35] text-white/75 text-center">
-          Условие победы: {activeStage.winCondition}
-        </p>
+          <p className="mt-[10px] max-w-[320px] px-[12px] font-normal text-[13.5px] leading-[1.35] text-white/75 text-center">
+            Условие победы: {activeStage.winCondition}
+          </p>
+        </div>
 
-        {/* Механика «Крокодила» с таймером и словом отображается ТОЛЬКО в 1-м раунде */}
-        {activeStage.interactiveType === 'crocodile' && <CrocodileStage />}
+        {/* 1200ms: Механика «Крокодила» с таймером и словом (только в 1-м раунде) */}
+        {isCrocodile && (
+          <div
+            className="reveal-block relative z-10 w-full flex flex-col items-center"
+            style={{ animationDelay: '1200ms' }}
+          >
+            <CrocodileStage />
+          </div>
+        )}
 
-        {/* Иллюстрация маскота внизу поверх красных волн */}
-        <QuestFooter mascotSrc={activeStage.mascotImageSrc ?? MASCOT_IMAGE_SRC} />
+        {/* 1500ms (или 1200ms на этапах 2–5): Иллюстрация маскота внизу поверх волн */}
+        <div
+          className="reveal-block relative z-10 mt-auto w-full flex justify-center"
+          style={{ animationDelay: `${footerDelayMs}ms` }}
+        >
+          <QuestFooter mascotSrc={activeStage.mascotImageSrc ?? MASCOT_IMAGE_SRC} />
+        </div>
       </main>
     </div>
   );
